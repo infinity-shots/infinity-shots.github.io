@@ -15,11 +15,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -29,6 +26,18 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: .
+
+  # Deploy runs in its own job, after the upload job has finished, so the
+  # github-pages artifact is fully registered before deploy-pages looks for it.
+  # Uploading and deploying in one job fails intermittently
+  # (https://github.com/actions/deploy-pages/issues/458).
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
