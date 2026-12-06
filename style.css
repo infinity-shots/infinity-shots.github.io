@@ -11,3 +11,6 @@
 .hero-resources{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}.resource-soon{display:inline-flex;align-items:center;justify-content:space-between;gap:17px;min-height:41px;padding:10px 13px;border:1px solid #ffffff2b;border-radius:3px;background:#1011128c;color:#cecec6;font:500 11px/1.4 var(--font);letter-spacing:.1px;cursor:default;opacity:1}.resource-status{padding:3px 6px;border-radius:2px;background:#ffffff0a;color:#aaa9a2;font-size:9px;font-weight:400;white-space:nowrap}@media(max-width:760px){.hero-resources{gap:8px;margin-top:13px}.resource-soon{gap:12px;padding:9px 11px;font-size:10px;min-height:39px}.resource-status{font-size:8px}}
 
 .author-link{text-decoration:underline;text-decoration-color:#f29d7e80;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}.author-link:hover{color:var(--accent);text-decoration-color:currentColor}.project-contact .author-link{display:inline;margin:0}
+
+/* Visitor map (MapMyVisitors) */
+.visitor-map{padding:6px 22px 44px;text-align:center}.visitor-map-widget{width:100%;max-width:360px;min-height:1px;margin:0 auto;overflow:hidden;border-radius:10px}.visitor-map-widget #mapmyvisitors-widget{display:block!important;width:100%!important;max-width:360px!important;margin:0 auto}.visitor-map-widget .mapmyvisitors-map,.visitor-map-widget .mapmyvisitors-map svg{max-width:100%!important}
